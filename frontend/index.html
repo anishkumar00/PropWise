@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropWise – Find Your Perfect Property with AI</title>
+  <meta name="description" content="PropWise is India's smartest real estate platform powered by AI. Search properties in Mumbai, Delhi, Bengaluru, Hyderabad and more." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>
+      Prop<span>Wise</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="properties.html">Properties</a>
+      <a href="property-details.html">Listings</a>
+      <a href="chatbot.html">AI Assistant</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-secondary btn-sm">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-menu-btn" id="menuToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="index.html" class="active">🏠 Home</a>
+    <a href="properties.html">🏘️ Properties</a>
+    <a href="property-details.html">📋 Listings</a>
+    <a href="chatbot.html">🤖 AI Assistant</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+    <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container" style="position:relative;z-index:2;width:100%;">
+    <div class="hero-content">
+      <div class="hero-badge">✨ AI-Powered Real Estate Platform</div>
+      <h1>Find Your <em>Perfect Property</em><br>with AI Intelligence</h1>
+      <p class="hero-subtitle">
+        Discover curated homes, apartments, and plots across India's top cities.
+        Our AI assistant helps you find the right property at the right price.
+      </p>
+      <!-- Search Box -->
+      <div class="hero-search">
+        <div class="search-field">
+          <label>City / Location</label>
+          <input type="text" id="searchCity" placeholder="e.g. Mumbai, Bengaluru…" />
+        </div>
+        <div class="search-field">
+          <label>Property Type</label>
+          <select id="searchType">
+            <option value="">All Types</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Independent House</option>
+            <option>Plot / Land</option>
+            <option>Commercial</option>
+            <option>Studio</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Max Budget (INR)</label>
+          <select id="searchBudget">
+            <option value="">Any Budget</option>
+            <option value="5000000">Up to ₹50 Lakh</option>
+            <option value="10000000">Up to ₹1 Crore</option>
+            <option value="20000000">Up to ₹2 Crore</option>
+            <option value="50000000">Up to ₹5 Crore</option>
+            <option value="100000000">₹5 Crore+</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-lg" id="heroSearchBtn" onclick="handleHeroSearch()">
+          🔍 Search
+        </button>
+      </div>
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">12,000<span>+</span></div><p>Properties Listed</p></div>
+        <div class="hero-stat"><div class="num">8,500<span>+</span></div><p>Happy Customers</p></div>
+        <div class="hero-stat"><div class="num">28<span>+</span></div><p>Cities Covered</p></div>
+        <div class="hero-stat"><div class="num">₹2,400<span>Cr+</span></div><p>Transactions Done</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURED PROPERTIES ══ -->
+<section class="section-pad bg-light" id="featuredSection">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">🏘️ Featured Listings</span>
+      <h2>Premium Properties<br>Across India</h2>
+      <p>Handpicked by our AI from thousands of verified listings in top cities.</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div style="display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm prop-tab active" data-filter="all">All</button>
+      <button class="btn btn-outline btn-sm prop-tab" data-filter="sale">For Sale</button>
+      <button class="btn btn-outline btn-sm prop-tab" data-filter="rent">For Rent</button>
+      <button class="btn btn-outline btn-sm prop-tab" data-filter="new">New Launch</button>
+    </div>
+
+    <div class="properties-grid" id="featuredGrid">
+      <!-- Injected by main.js -->
+    </div>
+
+    <div class="text-center mt-lg">
+      <a href="properties.html" class="btn btn-outline btn-lg">View All Properties →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY CHOOSE US ══ -->
+<section class="section-pad" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header centered text-center">
+      <span class="eyebrow">🌟 Why PropWise</span>
+      <h2>India's Most Trusted<br>Real Estate Platform</h2>
+      <p>Everything you need to find, evaluate, and secure your dream property.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🤖</div>
+        <h3>AI-Powered Search</h3>
+        <p>Our intelligent assistant understands your preferences and matches you with properties you'll love.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <h3>Verified Listings</h3>
+        <p>Every property undergoes our 50-point verification process. No fraud, no fakes — ever.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <h3>Market Analytics</h3>
+        <p>Real-time price trends, neighbourhood insights, and future value predictions at your fingertips.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔐</div>
+        <h3>Secure Transactions</h3>
+        <p>End-to-end encrypted property transactions with legal support and document verification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="section-pad bg-light">
+  <div class="container">
+    <div class="section-header centered text-center">
+      <span class="eyebrow">📋 Process</span>
+      <h2>Your Property Journey<br>in 4 Simple Steps</h2>
+      <p>From search to keys in hand — PropWise guides every step of the way.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-num">1</div>
+        <h3>Search & Filter</h3>
+        <p>Use our smart search to filter by city, budget, type, and BHK configuration.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">2</div>
+        <h3>Ask the AI</h3>
+        <p>Chat with our AI assistant for personalised recommendations and market insights.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">3</div>
+        <h3>Schedule a Visit</h3>
+        <p>Book virtual or in-person property tours at your convenience in one click.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">4</div>
+        <h3>Close the Deal</h3>
+        <p>Complete your purchase securely with legal, financial, and documentation support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI ASSISTANT PREVIEW ══ -->
+<section class="ai-section section-pad">
+  <div class="container">
+    <div class="ai-grid">
+      <div class="ai-text">
+        <span class="eyebrow">🤖 AI Assistant</span>
+        <h2>Meet Your Personal<br>Property Expert</h2>
+        <p>PropWise AI understands natural language queries, compares thousands of listings in real time, and gives you honest, data-backed advice.</p>
+        <div class="ai-features">
+          <div class="ai-feat">
+            <div class="ai-feat-icon">💬</div>
+            <div>
+              <strong>Natural Conversations</strong><br>
+              Ask in plain English or Hindi — the AI understands context and follow-ups.
+            </div>
+          </div>
+          <div class="ai-feat">
+            <div class="ai-feat-icon">📈</div>
+            <div>
+              <strong>Price Trend Analysis</strong><br>
+              Get instant insights on whether a property is fairly priced for its area.
+            </div>
+          </div>
+          <div class="ai-feat">
+            <div class="ai-feat-icon">🗺️</div>
+            <div>
+              <strong>Neighbourhood Scoring</strong><br>
+              School proximity, commute times, safety scores, and amenity ratings.
+            </div>
+          </div>
+        </div>
+        <a href="chatbot.html" class="btn btn-primary btn-lg">Try AI Assistant →</a>
+      </div>
+      <!-- Chat Preview -->
+      <div class="chat-preview">
+        <div class="chat-header">
+          <div class="chat-avatar">🤖</div>
+          <div>
+            <div class="chat-name">PropWise AI</div>
+            <div class="chat-status"><span class="status-dot"></span>Online • Ready to help</div>
+          </div>
+        </div>
+        <div class="chat-messages">
+          <div class="chat-msg bot">
+            <div class="msg-bubble">Hello! 👋 I'm PropWise AI. Tell me about your dream home — budget, location, BHK — and I'll find the best options for you!</div>
+            <div class="msg-time">Just now</div>
+          </div>
+          <div class="chat-msg user">
+            <div class="msg-bubble">I'm looking for a 3BHK in Bengaluru under ₹1.2 crore</div>
+            <div class="msg-time">Just now</div>
+          </div>
+          <div class="chat-msg bot">
+            <div class="msg-bubble">Great choice! 🏡 I found 23 verified 3BHK apartments in Bengaluru within your budget. Top picks: Whitefield, Electronic City, and Sarjapur Road. Want me to shortlist by commute time or school proximity?</div>
+            <div class="msg-time">Just now</div>
+          </div>
+        </div>
+        <div class="chat-input-preview">
+          <span>Ask anything about properties…</span>
+          <div class="chat-send-btn">➤</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section-pad" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header centered text-center">
+      <span class="eyebrow">💬 Testimonials</span>
+      <h2>Trusted by Thousands<br>Across India</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"PropWise's AI assistant found us a perfect 3BHK in Powai within our budget in just 2 days. The neighbourhood scoring feature was a game-changer."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">RK</div>
+          <div>
+            <div class="author-name">Rahul Krishnamurthy</div>
+            <div class="author-loc">📍 Mumbai, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Sold my flat in Koramangala 20% above market rate. PropWise's pricing insights gave me the confidence to negotiate without underselling."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">PS</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-loc">📍 Bengaluru, Karnataka</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <blockquote>"The verified listings saved me from a fraudulent deal. I checked 3 properties before finding the perfect villa in Gachibowli. Highly recommend!"</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">AV</div>
+          <div>
+            <div class="author-name">Arun Verma</div>
+            <div class="author-loc">📍 Hyderabad, Telangana</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Find Your Dream Home?</h2>
+    <p>Join 8,500+ happy homeowners who found their perfect property with PropWise AI.</p>
+    <div class="cta-actions">
+      <a href="register.html" class="btn btn-primary btn-lg">Start for Free →</a>
+      <a href="chatbot.html" class="btn btn-secondary btn-lg">🤖 Try AI Assistant</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>Prop<span>Wise</span></div>
+        <p>India's most trusted AI-powered real estate platform. Find, compare, and secure your perfect property with confidence.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Twitter">𝕏</a>
+          <a href="#" class="social-btn" title="Instagram">📷</a>
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <ul>
+          <li><a href="properties.html">All Properties</a></li>
+          <li><a href="properties.html?type=apartment">Apartments</a></li>
+          <li><a href="properties.html?type=villa">Villas</a></li>
+          <li><a href="properties.html?type=plot">Plots</a></li>
+          <li><a href="properties.html?listing=new">New Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Cities</h4>
+        <ul>
+          <li><a href="properties.html?city=mumbai">Mumbai</a></li>
+          <li><a href="properties.html?city=bengaluru">Bengaluru</a></li>
+          <li><a href="properties.html?city=delhi">Delhi NCR</a></li>
+          <li><a href="properties.html?city=hyderabad">Hyderabad</a></li>
+          <li><a href="properties.html?city=pune">Pune</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About PropWise</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PropWise Technologies Pvt. Ltd. All rights reserved.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

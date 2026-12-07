@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – PropWise</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="nav-logo"><div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>Prop<span>Wise</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Main</span>
+    <a href="dashboard.html" class="sidebar-link active"><span class="link-icon">📊</span>Overview</a>
+    <a href="properties.html" class="sidebar-link"><span class="link-icon">🏘️</span>Browse Properties</a>
+    <a href="chatbot.html" class="sidebar-link"><span class="link-icon">🤖</span>AI Assistant</a>
+
+    <span class="nav-section-label">My Account</span>
+    <a href="#saved" class="sidebar-link" onclick="showSection('saved')"><span class="link-icon">❤️</span>Saved Properties <span class="badge-count" id="savedCount">0</span></a>
+    <a href="#searches" class="sidebar-link" onclick="showSection('searches')"><span class="link-icon">🔍</span>Recent Searches</a>
+    <a href="#enquiries" class="sidebar-link" onclick="showSection('enquiries')"><span class="link-icon">💬</span>My Enquiries</a>
+    <a href="#alerts" class="sidebar-link" onclick="showSection('alerts')"><span class="link-icon">🔔</span>Price Alerts <span class="badge-count">3</span></a>
+
+    <span class="nav-section-label">Settings</span>
+    <a href="#profile" class="sidebar-link" onclick="showSection('profile')"><span class="link-icon">👤</span>Profile Settings</a>
+    <a href="#preferences" class="sidebar-link" onclick="showSection('preferences')"><span class="link-icon">⚙️</span>Preferences</a>
+    <a href="index.html" class="sidebar-link"><span class="link-icon">🌐</span>Visit Website</a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name" id="sidebarName">User</div>
+      <div class="sidebar-user-role">Free Member</div>
+    </div>
+    <a href="login.html" class="sidebar-logout" title="Logout">⬡</a>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<div class="dash-main">
+  <!-- Topbar -->
+  <div class="dash-topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="topbar-icon-btn dash-menu-toggle" onclick="toggleSidebar()" style="display:none;">☰</button>
+      <div class="topbar-title">
+        <h1 id="topbarTitle">Overview</h1>
+        <p id="topbarSub">Welcome back! Here's your activity summary.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search properties…" onkeydown="if(event.key==='Enter')window.location.href='properties.html?q='+this.value" />
+      </div>
+      <button class="topbar-icon-btn" onclick="showToast('🔔 No new notifications')">
+        🔔
+        <span class="notif-dot"></span>
+      </button>
+      <a href="login.html" class="btn btn-outline btn-sm">Logout</a>
+    </div>
+  </div>
+
+  <!-- Dash Content -->
+  <div class="dash-content">
+
+    <!-- OVERVIEW SECTION -->
+    <div id="section-overview">
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon-wrap navy">🏘️</div>
+          <div class="stat-info">
+            <div class="stat-num" id="statViewed">0</div>
+            <div class="stat-label">Properties Viewed</div>
+            <div class="stat-change up">↑ +12 this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap blue">❤️</div>
+          <div class="stat-info">
+            <div class="stat-num" id="statSaved">0</div>
+            <div class="stat-label">Properties Saved</div>
+            <div class="stat-change up">↑ +3 this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap green">💬</div>
+          <div class="stat-info">
+            <div class="stat-num">5</div>
+            <div class="stat-label">AI Conversations</div>
+            <div class="stat-change up">↑ +2 today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap red">🔔</div>
+          <div class="stat-info">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Price Alerts</div>
+            <div class="stat-change down">↓ 1 price dropped</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-col layout -->
+      <div class="dash-2col">
+        <!-- Recent Activity -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Recent Activity</h3>
+            <span style="font-size:.8rem;color:var(--gray-400);">Last 7 days</span>
+          </div>
+          <div class="dash-card-body" style="padding:0;">
+            <table class="activity-table" id="activityTable">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Location</th>
+                  <th>Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="activityBody">
+                <!-- Injected by dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="dash-card">
+          <div class="profile-header">
+            <div class="profile-avatar-lg" id="profileAvatarLg">U</div>
+            <div class="profile-name" id="profileName">User Name</div>
+            <div class="profile-email" id="profileEmail">user@email.com</div>
+            <div style="margin-top:12px;">
+              <span class="badge badge-blue">Free Member</span>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div class="text-center">
+              <div class="profile-stat-num" id="ps1">0</div>
+              <div class="profile-stat-lbl">Saved</div>
+            </div>
+            <div class="text-center">
+              <div class="profile-stat-num">5</div>
+              <div class="profile-stat-lbl">Chats</div>
+            </div>
+            <div class="text-center">
+              <div class="profile-stat-num">2</div>
+              <div class="profile-stat-lbl">Enquiries</div>
+            </div>
+          </div>
+          <div class="dash-card-body">
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:6px;">
+                <span style="color:var(--gray-600);">Profile Completion</span>
+                <span style="font-weight:700;color:var(--navy);">65%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+            </div>
+            <button class="btn btn-outline btn-sm btn-block" onclick="showSection('profile')">Edit Profile</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Properties Preview -->
+      <div class="dash-card" style="margin-bottom:28px;">
+        <div class="dash-card-header">
+          <h3>Saved Properties</h3>
+          <button class="btn btn-primary btn-sm" onclick="showSection('saved')">View All</button>
+        </div>
+        <div class="dash-card-body">
+          <div class="saved-grid" id="savedPreviewGrid">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Alerts -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>🔔 Price Alerts</h3>
+          <button class="btn btn-primary btn-sm" onclick="showToast('🔔 Alert preferences saved!','success')">+ Add Alert</button>
+        </div>
+        <div class="dash-card-body">
+          <div id="alertsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVED SECTION -->
+    <div id="section-saved" style="display:none;">
+      <h3 style="color:var(--navy);margin-bottom:20px;">❤️ My Saved Properties</h3>
+      <div class="properties-grid" id="savedFullGrid"></div>
+    </div>
+
+    <!-- PROFILE SECTION -->
+    <div id="section-profile" style="display:none;">
+      <div style="max-width:600px;">
+        <h3 style="color:var(--navy);margin-bottom:24px;">👤 Profile Settings</h3>
+        <div class="dash-card">
+          <div class="dash-card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="pFirstName" placeholder="Enter first name" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="pLastName" placeholder="Enter last name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="pEmail" placeholder="Enter email" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="pPhone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <select id="pCity">
+                <option>Mumbai</option><option>Bengaluru</option><option>Delhi</option><option>Hyderabad</option><option>Pune</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Looking For</label>
+              <select id="pLooking">
+                <option>Buying a home</option><option>Renting a home</option><option>Investment</option><option>Selling my property</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT SEARCHES SECTION -->
+    <div id="section-searches" style="display:none;">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>🔍 Recent Searches</h3>
+          <button class="btn btn-outline btn-sm" onclick="clearSearchHistory()">Clear History</button>
+        </div>
+        <div class="dash-card-body" id="recentSearchesList">
+          <!-- Injected by dashboard.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- MY ENQUIRIES SECTION -->
+    <div id="section-enquiries" style="display:none;">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>💬 My Enquiries</h3>
+          <a href="properties.html" class="btn btn-primary btn-sm">Browse Properties</a>
+        </div>
+        <div class="dash-card-body" style="padding:0;overflow-x:auto;">
+          <table class="activity-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Agent</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="enquiriesBody">
+              <!-- Injected by dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICE ALERTS SECTION -->
+    <div id="section-alerts" style="display:none;">
+      <div class="dash-2col">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>🔔 Active Price Alerts</h3>
+            <span class="badge badge-blue" id="alertsCountBadge">3 Active</span>
+          </div>
+          <div class="dash-card-body" id="alertsFullList">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>+ Create New Alert</h3>
+          </div>
+          <div class="dash-card-body">
+            <div class="form-group">
+              <label>Select Property</label>
+              <select id="alertPropertySelect"></select>
+            </div>
+            <div class="form-group">
+              <label>Target Price (e.g. ₹1.10 Cr)</label>
+              <input type="text" id="alertTargetInput" placeholder="e.g. ₹1.10 Cr" />
+            </div>
+            <button class="btn btn-primary btn-sm btn-block" onclick="addPriceAlert()">Save Price Alert</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREFERENCES SECTION -->
+    <div id="section-preferences" style="display:none;">
+      <div style="max-width:640px;">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>⚙️ Account & Search Preferences</h3>
+          </div>
+          <div class="dash-card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Preferred City</label>
+                <select id="prefCity">
+                  <option>Bengaluru</option><option>Mumbai</option><option>Hyderabad</option><option>Pune</option><option>Delhi</option><option>Chennai</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Preferred BHK</label>
+                <select id="prefBhk">
+                  <option value="2">2 BHK</option><option value="3" selected>3 BHK</option><option value="4">4+ BHK</option><option value="1">1 BHK</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Max Budget</label>
+              <select id="prefBudget">
+                <option value="5000000">Up to ₹50 Lakh</option>
+                <option value="10000000">Up to ₹1 Crore</option>
+                <option value="20000000" selected>Up to ₹2 Crore</option>
+                <option value="50000000">Up to ₹5 Crore</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin:20px 0;">
+              <label class="form-check"><input type="checkbox" id="prefNotifyDrops" checked /> Notify me on price drops for saved properties</label>
+              <label class="form-check"><input type="checkbox" id="prefNotifyNew" checked /> Notify me about new launches in my preferred city</label>
+              <label class="form-check"><input type="checkbox" id="prefNotifyAi" /> Enable personalized AI recommendations (when backend connected)</label>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="savePreferences()">Save Preferences</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

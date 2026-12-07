@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details – PropWise</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .detail-grid { display:grid; grid-template-columns:2fr 1fr; gap:40px; margin-top:40px; }
+    .detail-grid > div { min-width:0; }
+    .detail-gallery-main { height:420px; border-radius:var(--radius-md); overflow:hidden; position:relative; }
+    .detail-gallery-main img { width:100%;height:100%;object-fit:cover; }
+    .detail-gallery-thumbs { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:10px; }
+    .detail-gallery-thumbs img { height:80px; border-radius:var(--radius-sm); object-fit:cover; cursor:pointer; border:2px solid transparent; transition:var(--transition); }
+    .detail-gallery-thumbs img.active,.detail-gallery-thumbs img:hover { border-color:var(--primary-blue); }
+    .detail-info { background:var(--white); border-radius:var(--radius-md); padding:32px; border:1px solid var(--sky-blue); box-shadow:var(--shadow-sm); }
+    .detail-price { font-size:2rem; font-weight:700; color:var(--dark-navy); font-family:var(--font-serif); }
+    .detail-price span { font-size:1rem; color:var(--gray-600); font-family:var(--font-main); font-weight:400; }
+    .detail-title { font-size:1.6rem; color:var(--dark-navy); margin:12px 0 8px; }
+    .detail-tags { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+    .detail-spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0; }
+    .detail-spec { background:var(--light-grey); border:1px solid var(--sky-blue); border-radius:var(--radius-sm); padding:14px; text-align:center; }
+    .detail-spec .val { font-size:1.1rem; font-weight:700; color:var(--dark-navy); }
+    .detail-spec .key { font-size:.75rem; color:var(--gray-600); margin-top:4px; }
+    .detail-contact { background:var(--white); border-radius:var(--radius-md); padding:24px; border:1px solid var(--sky-blue); box-shadow:var(--shadow-sm); margin-top:20px; }
+    .detail-contact h4 { color:var(--dark-navy); margin-bottom:16px; font-size:1rem; }
+    .agent-card { display:flex; align-items:center; gap:14px; padding:16px; background:var(--light-grey); border:1px solid var(--sky-blue); border-radius:var(--radius-sm); margin-bottom:16px; }
+    .agent-info .name { font-weight:700; color:var(--dark-navy); }
+    .agent-info .role { font-size:.8rem; color:var(--gray-400); }
+    .agent-info .phone { font-size:.88rem; color:var(--primary-blue); margin-top:4px; font-weight:600; }
+    .amenities-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .amenity { display:flex; align-items:center; gap:8px; font-size:.85rem; color:var(--gray-600); }
+    .amenity .dot { width:8px;height:8px;border-radius:50%;background:var(--primary-blue);flex-shrink:0; }
+    .tab-bar { display:flex; flex-wrap:wrap; gap:0; border-bottom:2px solid var(--sky-blue); margin:28px 0 20px; }
+    .tab-btn { padding:12px 24px; font-weight:600; font-size:.9rem; color:var(--gray-600); border-bottom:2px solid transparent; margin-bottom:-2px; transition:var(--transition); background:none; cursor:pointer; }
+    .tab-btn.active { color:var(--primary-blue); border-bottom-color:var(--primary-blue); }
+    .tab-content { display:none; } .tab-content.active { display:block; }
+    .similar-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="navbar-solid">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>Prop<span>Wise</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="properties.html">Properties</a>
+      <a href="property-details.html" class="active">Listings</a>
+      <a href="chatbot.html">AI Assistant</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-secondary btn-sm">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-menu-btn" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="properties.html">🏘️ Properties</a>
+    <a href="property-details.html" class="active">📋 Listings</a>
+    <a href="chatbot.html">🤖 AI Assistant</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+    <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div style="padding-top:72px;">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" style="padding:20px 0 0;display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--gray-600);">
+      <a href="index.html" style="color:var(--navy-light);">Home</a>
+      <span>›</span>
+      <a href="properties.html" style="color:var(--navy-light);">Properties</a>
+      <span>›</span>
+      <span id="breadcrumbTitle">3BHK in Whitefield</span>
+    </div>
+
+    <!-- Main Detail Grid -->
+    <div class="detail-grid">
+      <!-- Left: Gallery + Info Tabs -->
+      <div>
+        <!-- Gallery -->
+        <div class="detail-gallery-main">
+          <img id="mainImg" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt="Property Main" />
+          <button class="card-fav" id="detailFav" style="position:absolute;top:16px;right:16px;width:44px;height:44px;font-size:1.2rem;" onclick="toggleDetailFav()">♡</button>
+          <span id="detailBadge" class="card-badge sale" style="position:absolute;top:16px;left:16px;font-size:.82rem;padding:7px 16px;">FOR SALE</span>
+        </div>
+        <div class="detail-gallery-thumbs" id="thumbsRow"></div>
+
+        <!-- Info Tabs -->
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('overview',this)">Overview</button>
+          <button class="tab-btn" onclick="switchTab('amenities',this)">Amenities</button>
+          <button class="tab-btn" onclick="switchTab('location',this)">Location</button>
+          <button class="tab-btn" onclick="switchTab('emi',this)">EMI Calculator</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div class="tab-content active" id="tab-overview">
+          <div class="detail-spec-grid" id="specGrid"></div>
+          <h4 style="color:var(--navy);margin-bottom:12px;">About This Property</h4>
+          <p id="propDescription" style="line-height:1.8;color:var(--gray-600);"></p>
+        </div>
+
+        <!-- Amenities Tab -->
+        <div class="tab-content" id="tab-amenities">
+          <h4 style="color:var(--navy);margin-bottom:16px;">Amenities & Features</h4>
+          <div class="amenities-grid" id="amenitiesGrid"></div>
+        </div>
+
+        <!-- Location Tab -->
+        <div class="tab-content" id="tab-location">
+          <h4 style="color:var(--navy);margin-bottom:16px;">Location & Neighbourhood</h4>
+          <div id="googleMapContainer" data-city="" data-location="" style="background:linear-gradient(135deg,var(--light-blue) 0%,var(--light-grey) 100%);border:1px solid var(--sky-blue);border-radius:var(--radius-md);padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div>
+                <span class="badge badge-blue" style="margin-bottom:10px;">Google Maps API Ready</span>
+                <h3 id="locationMapTitle" style="color:var(--dark-navy);font-size:1.25rem;margin-bottom:6px;">Whitefield, Bengaluru</h3>
+                <p id="locationMapSummary" style="font-size:.9rem;color:var(--gray-600);max-width:520px;">
+                  Well-connected residential neighbourhood with nearby metro access, schools, hospitals, and IT hubs.
+                </p>
+              </div>
+              <a id="openGoogleMapsLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                🗺️ Open in Google Maps ↗
+              </a>
+            </div>
+            <div style="background:var(--white);border:1px dashed var(--primary-blue);border-radius:var(--radius-sm);padding:14px 16px;font-size:.84rem;color:var(--gray-600);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span>📍 Interactive embedded map container (<code>#googleMapContainer</code>) ready for Google Maps JavaScript API key.</span>
+              <span style="color:var(--primary-blue);font-weight:600;" id="locationCityTag">Bengaluru, India</span>
+            </div>
+          </div>
+          <div style="margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;" id="nearbyPlaces"></div>
+        </div>
+
+        <!-- EMI Calculator Tab -->
+        <div class="tab-content" id="tab-emi">
+          <h4 style="color:var(--navy);margin-bottom:20px;">EMI Calculator</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="form-group">
+              <label>Loan Amount (₹)</label>
+              <input type="number" id="loanAmount" placeholder="e.g. 8000000" oninput="calcEMI()" />
+            </div>
+            <div class="form-group">
+              <label>Interest Rate (%)</label>
+              <input type="number" id="interestRate" value="8.5" step="0.1" oninput="calcEMI()" />
+            </div>
+            <div class="form-group">
+              <label>Loan Tenure (Years)</label>
+              <input type="number" id="tenure" value="20" oninput="calcEMI()" />
+            </div>
+            <div style="background:var(--light-blue);border:1px solid var(--sky-blue);border-radius:var(--radius-md);padding:20px;text-align:center;">
+              <div style="color:var(--gray-600);font-size:.82rem;margin-bottom:8px;font-weight:600;">Monthly EMI</div>
+              <div id="emiResult" style="color:var(--primary-blue);font-size:1.6rem;font-weight:700;font-family:var(--font-serif);">₹0</div>
+              <div id="totalPayable" style="color:var(--gray-600);font-size:.78rem;margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Price Card + Contact -->
+      <div>
+        <div class="detail-info">
+          <div class="detail-price" id="detailPrice">₹1.25 Crore<span> onwards</span></div>
+          <h2 class="detail-title" id="detailTitle">Luxury 3BHK in Whitefield</h2>
+          <div class="card-location" style="font-size:.92rem;color:var(--gray-600);">
+            📍 <span id="detailLocation">Whitefield, Bengaluru</span>
+          </div>
+          <div class="detail-tags" id="detailTags"></div>
+          <div class="detail-spec-grid" id="detailSpecMini"></div>
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+            <button class="btn btn-primary btn-block" onclick="showToast('📅 Tour request sent! An agent will contact you within 2 hours.','success')">
+              📅 Schedule a Visit
+            </button>
+            <button class="btn btn-outline btn-block" onclick="showToast('💬 Enquiry submitted! Agent will call you shortly.','success')">
+              💬 Send Enquiry
+            </button>
+            <button class="btn btn-secondary btn-block" style="border-color:var(--navy);color:var(--navy);" onclick="window.location.href='chatbot.html'">
+              🤖 Ask AI About This Property
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-contact">
+          <h4>Listed By</h4>
+          <div class="agent-card">
+            <div class="agent-avatar" style="width:52px;height:52px;font-size:1.2rem;">👤</div>
+            <div class="agent-info">
+              <div class="name" id="agentName">Ramesh Nair</div>
+              <div class="role">Verified Agent • 8 yrs exp</div>
+              <div class="phone">📞 +91 98765 43210</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-primary btn-sm" style="flex:1" onclick="showToast('📞 Calling agent…','success')">📞 Call</button>
+            <button class="btn btn-outline btn-sm" style="flex:1" onclick="showToast('💬 WhatsApp message sent!','success')">💬 WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- AI Insight Card -->
+        <div style="background:linear-gradient(135deg,var(--light-blue),var(--sky-blue));border:1px solid var(--sky-blue);border-radius:var(--radius-md);padding:20px;margin-top:20px;color:var(--dark-navy);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:1.5rem;">🤖</span>
+            <strong style="font-size:.95rem;color:var(--dark-navy);">AI Price Analysis</strong>
+          </div>
+          <p style="font-size:.88rem;color:var(--gray-600);line-height:1.6;" id="aiInsight">
+            This property is priced <strong style="color:var(--primary-blue);">8% below market average</strong> for this locality. Based on recent transactions, similar units sold for ₹1.32–₹1.48 Cr. Good investment potential.
+          </p>
+          <a href="chatbot.html" style="display:inline-block;margin-top:12px;color:var(--primary-blue);font-size:.82rem;font-weight:600;">Ask AI for more insights →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Similar Properties (Existing Catalog + Live ML Recommender) -->
+    <div style="margin-top:60px;" id="recommendationsSection">
+      <div class="section-header" style="margin-bottom:24px;">
+        <span class="eyebrow">🤖 AI Property Recommendations</span>
+        <h2>Find Similar Properties</h2>
+        <p>Select any of the 246 Gurgaon projects from our recommendation engine to view the most similar properties.</p>
+      </div>
+
+      <!-- Recommendation Selector Bar -->
+      <div style="background:var(--white);border:1px solid var(--sky-blue);border-radius:var(--radius-md);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:24px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;">
+        <div class="form-group" style="flex:2;min-width:200px;max-width:100%;margin-bottom:0;">
+          <label for="recPropertySelect">Select Property (246 Projects)</label>
+          <select id="recPropertySelect" style="width:100%;max-width:100%;" disabled>
+            <option value="">Loading available properties…</option>
+          </select>
+        </div>
+        <div class="form-group" style="width:130px;min-width:120px;margin-bottom:0;">
+          <label for="recTopN">Results</label>
+          <select id="recTopN">
+            <option value="3">Top 3</option>
+            <option value="5" selected>Top 5</option>
+            <option value="8">Top 8</option>
+            <option value="10">Top 10</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="recFetchBtn" onclick="fetchLiveRecommendations()" disabled>
+          🔍 Get Recommendations
+        </button>
+      </div>
+
+      <!-- Loading / Error / Empty States -->
+      <div id="recLoading" class="hidden" style="text-align:center;padding:32px;background:var(--light-grey);border:1px solid var(--sky-blue);border-radius:var(--radius-md);margin-bottom:24px;">
+        <div class="spinner" style="margin:0 auto 12px;"></div>
+        <p style="color:var(--dark-navy);font-weight:600;">Loading recommendations from PropWise AI…</p>
+      </div>
+
+      <div id="recError" class="hidden" style="padding:20px;background:#FEF2F2;border:1px solid #FECACA;border-radius:var(--radius-md);color:#991B1B;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <span id="recErrorText">Unable to connect to the recommendation service.</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="initLiveRecommender()">Retry</button>
+      </div>
+
+      <div id="recEmpty" class="hidden" style="text-align:center;padding:32px;background:var(--light-grey);border:1px solid var(--sky-blue);border-radius:var(--radius-md);margin-bottom:24px;">
+        <p style="color:var(--gray-600);">No similar properties found for this selection.</p>
+      </div>
+
+      <!-- Live API Recommendations Grid -->
+      <div class="similar-grid" id="recResultsGrid" style="margin-bottom:48px;"></div>
+
+      <!-- Existing Catalog Similar Properties -->
+      <div class="section-header" style="margin-bottom:24px;">
+        <span class="eyebrow">🏘️ More Listings</span>
+        <h2>You May Also Like</h2>
+      </div>
+      <div class="similar-grid" id="similarGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="margin-top:80px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>Prop<span>Wise</span></div>
+        <p>India's most trusted AI-powered real estate platform.</p>
+      </div>
+      <div class="footer-col"><h4>Browse</h4><ul>
+        <li><a href="properties.html">All Properties</a></li>
+        <li><a href="properties.html?type=apartment">Apartments</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Top Cities</h4><ul>
+        <li><a href="properties.html?city=mumbai">Mumbai</a></li>
+        <li><a href="properties.html?city=bengaluru">Bengaluru</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PropWise Technologies Pvt. Ltd.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/main.js"></script>
+<script src="js/properties.js"></script>
+<script>
+// Tab switching
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+// Detail fav
+function toggleDetailFav() {
+  const btn = document.getElementById('detailFav');
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+  showToast(btn.classList.contains('active') ? '❤️ Added to wishlist!' : '💔 Removed from wishlist');
+}
+// EMI Calculator
+function calcEMI() {
+  const P = parseFloat(document.getElementById('loanAmount').value) || 0;
+  const r = (parseFloat(document.getElementById('interestRate').value) || 8.5) / 12 / 100;
+  const n = (parseFloat(document.getElementById('tenure').value) || 20) * 12;
+  if (P > 0 && r > 0 && n > 0) {
+    const emi = P * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
+    document.getElementById('emiResult').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+    document.getElementById('totalPayable').textContent = 'Total payable: ₹' + Math.round(emi*n).toLocaleString('en-IN');
+  } else {
+    document.getElementById('emiResult').textContent = '₹0';
+    document.getElementById('totalPayable').textContent = '';
+  }
+}
+// Load property detail from URL param or use first property
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id')) || 0;
+  const props = window.PROPERTIES || [];
+  const prop = props[id] || props[0];
+  if (!prop) return;
+  loadPropertyDetail(prop, id);
+  loadSimilar(props, id);
+});
+function loadPropertyDetail(prop, idx) {
+  document.title = prop.title + ' – PropWise';
+  document.getElementById('breadcrumbTitle').textContent = prop.title;
+  document.getElementById('mainImg').src = prop.image;
+  document.getElementById('detailBadge').textContent = prop.status.toUpperCase();
+  document.getElementById('detailBadge').className = 'card-badge ' + prop.status;
+  document.getElementById('detailPrice').innerHTML = prop.price + '<span> onwards</span>';
+  document.getElementById('detailTitle').textContent = prop.title;
+  document.getElementById('detailLocation').textContent = prop.location + ', ' + prop.city;
+  document.getElementById('agentName').textContent = prop.agent;
+  // Tags
+  const tags = document.getElementById('detailTags');
+  tags.innerHTML = `<span class="badge badge-blue">${prop.type}</span><span class="badge badge-navy">${prop.bhk} BHK</span><span class="badge badge-green">Verified ✓</span>`;
+  // Spec grid
+  ['specGrid','detailSpecMini'].forEach(gid => {
+    document.getElementById(gid).innerHTML = `
+      <div class="detail-spec"><div class="val">${prop.bhk}</div><div class="key">BHK</div></div>
+      <div class="detail-spec"><div class="val">${prop.area} sq.ft</div><div class="key">Area</div></div>
+      <div class="detail-spec"><div class="val">${prop.floor || 'G+10'}</div><div class="key">Floor</div></div>
+      <div class="detail-spec"><div class="val">${prop.age || 'Under Const.'}</div><div class="key">Age</div></div>`;
+  });
+  // Description
+  document.getElementById('propDescription').textContent = prop.description || `A beautiful ${prop.bhk} BHK ${prop.type.toLowerCase()} in ${prop.location}, ${prop.city}. This well-maintained property offers modern amenities, great connectivity, and a peaceful neighbourhood. Ideal for families and professionals seeking a premium lifestyle in one of the city's most sought-after locations.`;
+  // Amenities
+  const amenities = ['Swimming Pool','Gym & Fitness','24/7 Security','Power Backup','Covered Parking','Children\'s Play Area','Clubhouse','Garden / Park','CCTV Surveillance','Lift / Elevator','Visitor Parking','Intercom'];
+  document.getElementById('amenitiesGrid').innerHTML = amenities.map(a => `<div class="amenity"><div class="dot"></div>${a}</div>`).join('');
+  // Location & Google Maps preparation
+  const mapBox = document.getElementById('googleMapContainer');
+  if (mapBox) {
+    mapBox.dataset.city = prop.city;
+    mapBox.dataset.location = prop.location;
+  }
+  const mapTitle = document.getElementById('locationMapTitle');
+  const mapCity  = document.getElementById('locationCityTag');
+  const mapLink  = document.getElementById('openGoogleMapsLink');
+  if (mapTitle) mapTitle.textContent = `${prop.location}, ${prop.city}`;
+  if (mapCity)  mapCity.textContent = `${prop.city}, India`;
+  if (mapLink)  mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prop.location + ', ' + prop.city + ', India')}`;
+  // Nearby
+  const nearby = [{icon:'🏫',label:'School',dist:'0.5 km'},{icon:'🏥',label:'Hospital',dist:'1.2 km'},{icon:'🛒',label:'Mall',dist:'2.0 km'},{icon:'🚇',label:'Metro',dist:'0.8 km'},{icon:'🌳',label:'Park',dist:'0.3 km'},{icon:'🍽️',label:'Restaurants',dist:'0.4 km'}];
+  document.getElementById('nearbyPlaces').innerHTML = nearby.map(n => `<div style="background:var(--light-grey);border:1px solid var(--sky-blue);border-radius:var(--radius-sm);padding:12px;text-align:center;"><div style="font-size:1.5rem;">${n.icon}</div><div style="font-size:.8rem;font-weight:700;color:var(--navy);margin-top:4px;">${n.label}</div><div style="font-size:.72rem;color:var(--gray-400);">${n.dist}</div></div>`).join('');
+  // Thumbs
+  const imgs = [prop.image, 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=300&q=70','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=300&q=70','https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=300&q=70','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=300&q=70'];
+  document.getElementById('thumbsRow').innerHTML = imgs.map((src,i) => `<img src="${src}" class="${i===0?'active':''}" onclick="switchMainImg(this,'${src}')" alt="view ${i+1}" />`).join('');
+  // Loan amount default
+  const price = prop.priceRaw ? prop.priceRaw * 0.8 : 8000000;
+  document.getElementById('loanAmount').value = Math.round(price);
+  calcEMI();
+}
+function switchMainImg(el, src) {
+  document.getElementById('mainImg').src = src;
+  document.querySelectorAll('#thumbsRow img').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+function loadSimilar(props, exclude) {
+  const similar = props.filter((_,i) => i !== exclude).slice(0,3);
+  document.getElementById('similarGrid').innerHTML = similar.map((p,i) => createCard(p, props.indexOf(p))).join('');
+}
+
+/* ── Live FastAPI Recommendation Integration ── */
+function setRecState({ loading = false, error = '', empty = false }) {
+  document.getElementById('recLoading').classList.toggle('hidden', !loading);
+  const errBox = document.getElementById('recError');
+  errBox.classList.toggle('hidden', !error);
+  if (error) document.getElementById('recErrorText').textContent = error;
+  document.getElementById('recEmpty').classList.toggle('hidden', !empty);
+}
+
+function escapeRecHtml(val) {
+  const div = document.createElement('div');
+  div.textContent = val == null ? '' : String(val);
+  return div.innerHTML;
+}
+
+function formatPriceDetails(raw) {
+  if (!raw) return '<span style="color:var(--gray-400);font-size:.82rem;">Price details unavailable</span>';
+  try {
+    const parsed = JSON.parse(raw.replace(/'/g, '"'));
+    const entries = Object.entries(parsed);
+    if (!entries.length) return '';
+    return entries.slice(0, 3).map(([bhk, info]) => {
+      const range = info['price-range'] || 'N/A';
+      const area  = info['area'] || '';
+      return `<div style="display:flex;justify-content:space-between;gap:8px;font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--light-blue);">
+        <span style="font-weight:600;color:var(--dark-navy);">${escapeRecHtml(bhk)}${area ? ' · ' + escapeRecHtml(area) : ''}</span>
+        <span style="font-weight:700;color:var(--primary-blue);white-space:nowrap;">${escapeRecHtml(range)}</span>
+      </div>`;
+    }).join('');
+  } catch {
+    return `<div style="font-size:.8rem;color:var(--gray-600);word-break:break-word;">${escapeRecHtml(raw)}</div>`;
+  }
+}
+
+function renderRecommendations(items) {
+  const grid = document.getElementById('recResultsGrid');
+  if (!items || !items.length) {
+    grid.innerHTML = '';
+    setRecState({ empty: true });
+    return;
+  }
+  setRecState({});
+  grid.innerHTML = items.map((item, idx) => `
+    <div class="property-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:20px;">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <span class="badge badge-blue">#${idx + 1} Match</span>
+          <span class="badge badge-green">Score: ${Number(item.SimilarityScore).toFixed(2)}</span>
+        </div>
+        <h3 style="color:var(--dark-navy);font-size:1.08rem;margin-bottom:6px;">${escapeRecHtml(item.PropertyName)}</h3>
+        ${item.PropertySubName ? `<p style="font-size:.84rem;color:var(--gray-600);margin-bottom:12px;">📍 ${escapeRecHtml(item.PropertySubName)}</p>` : ''}
+        <div style="background:var(--light-grey);border:1px solid var(--sky-blue);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:14px;">
+          ${formatPriceDetails(item.PriceDetails)}
+        </div>
+      </div>
+      ${item.Link
+        ? `<a href="${escapeRecHtml(item.Link)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm btn-block">View Listing ↗</a>`
+        : `<span style="font-size:.78rem;color:var(--gray-400);text-align:center;">External link unavailable</span>`
+      }
+    </div>
+  `).join('');
+}
+
+async function fetchLiveRecommendations() {
+  const select = document.getElementById('recPropertySelect');
+  const topN   = parseInt(document.getElementById('recTopN')?.value || '5', 10);
+  const propName = select?.value;
+  if (!propName) return;
+
+  document.getElementById('recResultsGrid').innerHTML = '';
+  setRecState({ loading: true });
+  try {
+    const data = await window.API.getRecommendations(propName, topN);
+    renderRecommendations(data.recommendations || []);
+  } catch (err) {
+    setRecState({ error: err.message || 'Unable to fetch recommendations.' });
+  }
+}
+
+async function initLiveRecommender() {
+  const select = document.getElementById('recPropertySelect');
+  const btn    = document.getElementById('recFetchBtn');
+  setRecState({ loading: true });
+  try {
+    const data = await window.API.getRecommendProperties();
+    const list = data.properties || [];
+    if (!list.length) {
+      setRecState({ empty: true });
+      return;
+    }
+    select.innerHTML = list.map(name => `<option value="${escapeRecHtml(name)}">${escapeRecHtml(name)}</option>`).join('');
+    if (list.includes('Ireo Victory Valley')) {
+      select.value = 'Ireo Victory Valley';
+    }
+    select.disabled = false;
+    btn.disabled = false;
+    await fetchLiveRecommendations();
+  } catch {
+    select.innerHTML = '<option value="">Backend offline</option>';
+    select.disabled = true;
+    btn.disabled = true;
+    setRecState({ error: 'Recommendation service is offline. Start FastAPI on http://127.0.0.1:8000 to load live property recommendations.' });
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  initLiveRecommender();
+});
+</script>
+</body>
+</html>

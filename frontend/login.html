@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – PropWise</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<div class="auth-page">
+  <!-- Visual Side -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="nav-logo" style="margin-bottom:36px;">
+        <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>
+          <span style="font-family:var(--font-serif);font-size:1.6rem;color:var(--dark-navy)">Prop<span style="color:var(--primary-blue)">Wise</span></span>
+        </a>
+      </div>
+      <h2>Welcome Back to India's #1 AI Real Estate Platform</h2>
+      <p style="margin:16px 0 32px;">Access your saved properties, AI recommendations, price alerts, and more.</p>
+      <!-- Feature bullets -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;color:var(--dark-navy);font-size:.93rem;font-weight:500;">
+          <span style="font-size:1.2rem;">🏘️</span> Browse 12,000+ verified properties across India
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;color:var(--dark-navy);font-size:.93rem;font-weight:500;">
+          <span style="font-size:1.2rem;">🤖</span> Get AI-powered property recommendations
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;color:var(--dark-navy);font-size:.93rem;font-weight:500;">
+          <span style="font-size:1.2rem;">🔔</span> Set price alerts and market notifications
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;color:var(--dark-navy);font-size:.93rem;font-weight:500;">
+          <span style="font-size:1.2rem;">📊</span> Track your property search journey
+        </div>
+      </div>
+      <!-- Testimonial -->
+      <div style="margin-top:44px;background:var(--white);border-radius:var(--radius-md);padding:20px;border:1px solid var(--sky-blue);box-shadow:var(--shadow-sm);">
+        <p style="color:var(--gray-600);font-style:italic;font-size:.9rem;line-height:1.6;">"PropWise helped me find my dream 3BHK in Powai within days. The AI assistant was incredibly helpful!"</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--light-blue);color:var(--primary-blue);border:1px solid var(--sky-blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;">RK</div>
+          <div>
+            <div style="color:var(--dark-navy);font-weight:600;font-size:.85rem;">Rahul Krishnamurthy</div>
+            <div style="color:var(--gray-400);font-size:.75rem;">📍 Mumbai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Side -->
+  <div class="auth-form-wrap">
+    <div class="auth-form-box">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:32px;">
+        <a href="index.html" class="nav-logo" style="font-size:1.3rem;">
+          <div class="logo-icon" style="width:30px;height:30px;"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>
+          Prop<span>Wise</span>
+        </a>
+      </div>
+      <h2>Welcome Back</h2>
+      <p class="sub">Log in to continue your property search journey.</p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-icon">
+            <span class="icon">✉️</span>
+            <input type="email" id="loginEmail" placeholder="yourname@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon">
+            <span class="icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <label class="form-check">
+            <input type="checkbox" id="rememberMe" />
+            Remember me for 30 days
+          </label>
+          <a href="javascript:void(0)" class="form-link" style="font-size:.88rem;" onclick="showToast('🔑 Password reset will be available once FastAPI auth is connected.')">Forgot password?</a>
+        </div>
+        <div id="loginError" style="display:none;background:#fee2e2;color:#991b1b;padding:12px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:.88rem;"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+          Log In to PropWise
+        </button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+      <button class="btn-google" onclick="showToast('🔄 Google login coming soon! Use email login for now.','success')">
+        <span style="font-size:1.1rem;">G</span>
+        Continue with Google
+      </button>
+
+      <p style="text-align:center;margin-top:24px;font-size:.9rem;color:var(--gray-600);">
+        Don't have an account? <a href="register.html" class="form-link">Create one free →</a>
+      </p>
+      <p style="text-align:center;margin-top:12px;font-size:.8rem;color:var(--gray-400);">
+        ℹ️ Temporary demo authentication (stored in browser localStorage) until FastAPI backend is connected.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/main.js"></script>
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPassword').value;
+  const btn   = document.getElementById('loginBtn');
+  const errEl = document.getElementById('loginError');
+  errEl.style.display = 'none';
+  if (!email || !pass) {
+    errEl.textContent = '⚠️ Please enter your email and password.';
+    errEl.style.display = 'block';
+    return;
+  }
+  // Simulate API call
+  btn.textContent = 'Logging in…';
+  btn.disabled = true;
+  setTimeout(() => {
+    // Store mock user
+    localStorage.setItem('propwise_user', JSON.stringify({ name: email.split('@')[0], email }));
+    showToast('✅ Login successful! Redirecting…', 'success');
+    setTimeout(() => window.location.href = 'dashboard.html', 1200);
+  }, 1200);
+}
+</script>
+</body>
+</html>

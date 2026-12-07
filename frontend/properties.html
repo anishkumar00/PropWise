@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Properties – PropWise</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="navbar-solid">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>Prop<span>Wise</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="properties.html" class="active">Properties</a>
+      <a href="property-details.html">Listings</a>
+      <a href="chatbot.html">AI Assistant</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-secondary btn-sm">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-menu-btn" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="properties.html" class="active">🏘️ Properties</a>
+    <a href="property-details.html">📋 Listings</a>
+    <a href="chatbot.html">🤖 AI Assistant</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+    <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="container">
+    <h1>Browse Properties</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Properties</span>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="container filter-inner">
+    <select id="filterCity">
+      <option value="">📍 All Cities</option>
+      <option>Mumbai</option>
+      <option>Bengaluru</option>
+      <option>Delhi</option>
+      <option>Hyderabad</option>
+      <option>Pune</option>
+      <option>Chennai</option>
+      <option>Kolkata</option>
+      <option>Ahmedabad</option>
+    </select>
+    <select id="filterType">
+      <option value="">🏠 All Types</option>
+      <option>Apartment</option>
+      <option>Villa</option>
+      <option>Independent House</option>
+      <option>Plot</option>
+      <option>Studio</option>
+    </select>
+    <select id="filterBHK">
+      <option value="">🛏 Any BHK</option>
+      <option value="1">1 BHK</option>
+      <option value="2">2 BHK</option>
+      <option value="3">3 BHK</option>
+      <option value="4">4+ BHK</option>
+    </select>
+    <select id="filterBudget">
+      <option value="">💰 Any Budget</option>
+      <option value="5000000">Up to ₹50 Lakh</option>
+      <option value="10000000">Up to ₹1 Crore</option>
+      <option value="20000000">Up to ₹2 Crore</option>
+      <option value="50000000">Up to ₹5 Crore</option>
+    </select>
+    <select id="filterStatus">
+      <option value="">📋 All Status</option>
+      <option value="sale">For Sale</option>
+      <option value="rent">For Rent</option>
+      <option value="new">New Launch</option>
+    </select>
+    <input type="text" id="filterSearch" placeholder="🔍 Search by keyword…" />
+    <button class="btn btn-primary btn-sm" onclick="applyFilters()">Apply</button>
+    <button class="btn btn-outline btn-sm" onclick="clearFilters()">Clear</button>
+    <span class="filter-results" id="filterResults">Loading…</span>
+  </div>
+</div>
+
+<!-- PROPERTIES CONTENT -->
+<section class="section-pad">
+  <div class="container">
+    <!-- Sort Bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:.88rem;color:var(--gray-600);">Sort by:</span>
+        <select id="sortSelect" onchange="sortProperties()" style="padding:8px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.88rem;background:var(--white);">
+          <option value="default">Relevance</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+          <option value="area-asc">Area: Small to Large</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline btn-sm" id="gridViewBtn" onclick="setView('grid')" title="Grid view">⊞</button>
+        <button class="btn btn-outline btn-sm" id="listViewBtn" onclick="setView('list')" title="List view">☰</button>
+      </div>
+    </div>
+
+    <div class="properties-grid" id="propertiesGrid">
+      <!-- Injected by properties.js -->
+    </div>
+
+    <!-- Pagination -->
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:48px;" id="pagination"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>Prop<span>Wise</span></div>
+        <p>India's most trusted AI-powered real estate platform.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">📷</a>
+          <a href="#" class="social-btn">in</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Browse</h4><ul>
+        <li><a href="properties.html">All Properties</a></li>
+        <li><a href="properties.html?type=apartment">Apartments</a></li>
+        <li><a href="properties.html?type=villa">Villas</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Top Cities</h4><ul>
+        <li><a href="properties.html?city=mumbai">Mumbai</a></li>
+        <li><a href="properties.html?city=bengaluru">Bengaluru</a></li>
+        <li><a href="properties.html?city=delhi">Delhi NCR</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PropWise Technologies Pvt. Ltd.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/main.js"></script>
+<script src="js/properties.js"></script>
+</body>
+</html>

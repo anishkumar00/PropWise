@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant – PropWise</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    body { background: var(--white); }
+    .chatbot-layout { display:grid; grid-template-columns:300px 1fr; height:100vh; }
+    .chat-sidebar {
+      background: var(--light-grey);
+      border-right: 1px solid var(--sky-blue);
+      display:flex; flex-direction:column;
+      overflow:hidden;
+    }
+    .chat-sidebar-header {
+      padding:18px 20px;
+      border-bottom:1px solid var(--sky-blue);
+      background:var(--white);
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .chat-sidebar-header .nav-logo { font-size:1.25rem; color:var(--dark-navy); }
+    .new-chat-btn {
+      background: var(--primary-blue);
+      color: var(--white);
+      border:none; border-radius:var(--radius-sm);
+      padding:8px 14px;
+      font-size:.82rem; font-weight:600;
+      cursor:pointer; transition:var(--transition);
+    }
+    .new-chat-btn:hover { background:var(--primary-hover); }
+    .chat-history { flex:1; overflow-y:auto; padding:12px; }
+    .history-item {
+      padding:12px 14px;
+      border-radius:var(--radius-sm);
+      color:var(--gray-600);
+      font-size:.85rem;
+      cursor:pointer;
+      transition:var(--transition);
+      margin-bottom:4px;
+      border:1px solid transparent;
+    }
+    .history-item:hover { background:var(--white); color:var(--dark-navy); }
+    .history-item.active { background:var(--light-blue); border-color:var(--sky-blue); color:var(--primary-blue); }
+    .history-item .hist-title { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .history-item .hist-time  { font-size:.72rem; color:var(--gray-400); margin-top:3px; }
+    .hist-label { font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-400); padding:12px 14px 6px; }
+    .chat-sidebar-footer { padding:16px; border-top:1px solid var(--sky-blue); background:var(--white); }
+    .chat-user-row { display:flex; align-items:center; gap:10px; }
+    .chat-user-av {
+      width:36px; height:36px; border-radius:50%;
+      background:var(--primary-blue);
+      color:var(--white); display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:.85rem;
+    }
+    .chat-user-name { color:var(--dark-navy); font-size:.88rem; font-weight:600; }
+    .chat-user-plan { font-size:.72rem; color:var(--gray-400); }
+    /* Main Chat Area */
+    .chat-main { display:flex; flex-direction:column; height:100vh; background:var(--white); }
+    .chat-topbar {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 24px;
+      border-bottom:1px solid var(--sky-blue);
+      background:var(--white);
+      box-shadow:var(--shadow-sm);
+    }
+    .chat-topbar-info { display:flex; align-items:center; gap:12px; }
+    .chat-bot-av {
+      width:44px; height:44px; border-radius:50%;
+      background:var(--light-blue);
+      border:1px solid var(--sky-blue);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem;
+    }
+    .chat-bot-name { color:var(--dark-navy); font-weight:700; font-size:1rem; }
+    .chat-bot-status { color:var(--success); font-size:.78rem; display:flex; align-items:center; gap:5px; font-weight:500; }
+    .chat-topbar-actions { display:flex; gap:8px; }
+    .chat-action-btn {
+      background:var(--light-grey); border:1px solid var(--sky-blue);
+      color:var(--dark-navy); border-radius:var(--radius-sm);
+      padding:8px 14px; font-size:.82rem; font-weight:600; cursor:pointer; transition:var(--transition);
+    }
+    .chat-action-btn:hover { background:var(--light-blue); border-color:var(--primary-blue); color:var(--primary-blue); }
+    /* Messages */
+    .chat-messages-wrap { flex:1; overflow-y:auto; padding:24px; display:flex; flex-direction:column; gap:20px; background:var(--white); }
+    .message-row { display:flex; gap:12px; max-width:74%; }
+    .message-row.user-row { align-self:flex-end; flex-direction:row-reverse; }
+    .msg-av {
+      width:36px; height:36px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0;
+    }
+    .bot-av  { background:var(--light-blue); border:1px solid var(--sky-blue); }
+    .user-av { background:var(--primary-blue); color:var(--white); font-weight:700; font-size:.85rem; }
+    .msg-content { display:flex; flex-direction:column; }
+    .msg-sender { font-size:.72rem; color:var(--gray-400); margin-bottom:5px; padding:0 4px; font-weight:600; }
+    .user-row .msg-sender { text-align:right; }
+    .msg-text {
+      padding:12px 16px; border-radius:16px; font-size:.92rem; line-height:1.6;
+    }
+    .bot-msg .msg-text { background:var(--light-blue); color:var(--dark-navy); border:1px solid var(--sky-blue); border-bottom-left-radius:4px; }
+    .user-msg .msg-text { background:var(--primary-blue); color:var(--white); font-weight:500; border-bottom-right-radius:4px; }
+    .msg-ts { font-size:.7rem; color:var(--gray-400); margin-top:4px; padding:0 4px; }
+    .user-row .msg-ts { text-align:right; }
+    /* Property suggestions in chat */
+    .chat-prop-cards {
+      display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;
+    }
+    .chat-prop-card {
+      background:var(--white); border:1px solid var(--sky-blue);
+      border-radius:var(--radius-sm); padding:12px; min-width:200px; max-width:240px;
+      cursor:pointer; transition:var(--transition); box-shadow:var(--shadow-sm);
+    }
+    .chat-prop-card:hover { border-color:var(--primary-blue); box-shadow:var(--shadow-md); transform:translateY(-2px); }
+    .chat-prop-img { width:100%; height:100px; border-radius:6px; object-fit:cover; margin-bottom:8px; }
+    .chat-prop-title { color:var(--dark-navy); font-weight:600; font-size:.85rem; }
+    .chat-prop-loc   { color:var(--gray-600); font-size:.75rem; margin-top:3px; }
+    .chat-prop-price { color:var(--primary-blue); font-weight:700; font-size:.9rem; margin-top:5px; }
+    /* Typing indicator */
+    .typing-indicator { display:flex; align-items:center; gap:5px; padding:12px 16px; background:var(--light-blue); border:1px solid var(--sky-blue); border-radius:16px; }
+    .typing-dot { width:8px; height:8px; border-radius:50%; background:var(--primary-blue); animation:typingDot 1.2s infinite; }
+    .typing-dot:nth-child(2) { animation-delay:.2s; }
+    .typing-dot:nth-child(3) { animation-delay:.4s; }
+    @keyframes typingDot { 0%,80%,100%{opacity:.3} 40%{opacity:1} }
+    /* Input Area */
+    .chat-input-area {
+      border-top:1px solid var(--sky-blue);
+      padding:16px 24px;
+      background:var(--light-grey);
+    }
+    /* Suggested prompts */
+    .suggested-prompts { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .prompt-chip {
+      background:var(--white); border:1px solid var(--sky-blue);
+      color:var(--dark-navy); border-radius:50px; padding:6px 14px;
+      font-size:.8rem; font-weight:500; cursor:pointer; transition:var(--transition);
+    }
+    .prompt-chip:hover { background:var(--light-blue); border-color:var(--primary-blue); color:var(--primary-blue); }
+    .chat-input-row {
+      display:flex; gap:10px; align-items:flex-end;
+      background:var(--white); border:1.5px solid var(--sky-blue);
+      border-radius:var(--radius-md); padding:8px 8px 8px 16px;
+      box-shadow:var(--shadow-sm);
+    }
+    .chat-input-row:focus-within { border-color:var(--primary-blue); box-shadow:0 0 0 3px rgba(40,120,200,.12); }
+    #chatInput {
+      flex:1; background:none; border:none; color:var(--dark-navy); font-size:.93rem;
+      resize:none; max-height:120px; min-height:40px; line-height:1.5;
+      font-family:var(--font-main);
+    }
+    #chatInput::placeholder { color:var(--gray-400); }
+    .chat-send {
+      width:40px; height:40px; border-radius:50%;
+      background:var(--primary-blue); color:var(--white);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; font-weight:700; cursor:pointer;
+      transition:var(--transition); flex-shrink:0;
+      border:none;
+    }
+    .chat-send:hover { background:var(--primary-hover); transform:scale(1.06); }
+    .chat-disclaimer { font-size:.72rem; color:var(--gray-400); text-align:center; margin-top:8px; }
+    /* Welcome screen */
+    .chat-welcome {
+      flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:40px; text-align:center; gap:20px;
+    }
+    .welcome-icon { font-size:3.5rem; margin-bottom:4px; }
+    .welcome-title { color:var(--dark-navy); font-size:1.7rem; font-family:var(--font-serif); font-weight:700; }
+    .welcome-sub { color:var(--gray-600); max-width:440px; font-size:.96rem; line-height:1.6; }
+    .welcome-chips { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px; }
+    .welcome-chip {
+      background:var(--light-grey); border:1px solid var(--sky-blue);
+      color:var(--dark-navy); border-radius:var(--radius-md);
+      padding:14px 18px; font-size:.88rem; font-weight:500; cursor:pointer; transition:var(--transition);
+      text-align:left; max-width:220px; box-shadow:var(--shadow-sm);
+    }
+    .welcome-chip:hover { border-color:var(--primary-blue); color:var(--primary-blue); background:var(--light-blue); transform:translateY(-2px); }
+    .welcome-chip .wc-icon { font-size:1.3rem; display:block; margin-bottom:6px; }
+    @media(max-width:768px) {
+      .chatbot-layout { grid-template-columns:1fr; }
+      .chat-sidebar { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="chatbot-layout">
+  <!-- SIDEBAR -->
+  <div class="chat-sidebar">
+    <div class="chat-sidebar-header">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><img src="assets/logo.jpg" alt="PropWise Logo" /></div>Prop<span>Wise</span></a>
+      <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+    </div>
+    <div class="chat-history" id="chatHistory">
+      <div class="hist-label">Today</div>
+      <div class="history-item active" onclick="loadChat(0)">
+        <div class="hist-title">3BHK in Bengaluru ₹1.2Cr</div>
+        <div class="hist-time">Just now</div>
+      </div>
+      <div class="hist-label">Yesterday</div>
+      <div class="history-item" onclick="loadChat(1)">
+        <div class="hist-title">Villa options in Pune</div>
+        <div class="hist-time">Yesterday 4:30 PM</div>
+      </div>
+      <div class="history-item" onclick="loadChat(2)">
+        <div class="hist-title">Rental apartments in Hyderabad</div>
+        <div class="hist-time">Yesterday 11:00 AM</div>
+      </div>
+      <div class="hist-label">Earlier</div>
+      <div class="history-item" onclick="loadChat(3)">
+        <div class="hist-title">Investment property Mumbai</div>
+        <div class="hist-time">Nov 24</div>
+      </div>
+    </div>
+    <div class="chat-sidebar-footer">
+      <div class="chat-user-row">
+        <div class="chat-user-av" id="chatUserAv">U</div>
+        <div>
+          <div class="chat-user-name" id="chatUserName">User</div>
+          <div class="chat-user-plan">Free Plan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CHAT -->
+  <div class="chat-main">
+    <!-- Topbar -->
+    <div class="chat-topbar">
+      <div class="chat-topbar-info">
+        <a href="index.html" style="color:var(--primary-blue);font-size:.85rem;font-weight:600;margin-right:8px;">← Back</a>
+        <div class="chat-bot-av">🤖</div>
+        <div>
+          <div class="chat-bot-name">PropWise AI Assistant</div>
+          <div class="chat-bot-status"><span class="status-dot"></span>Online • Ready to help</div>
+        </div>
+      </div>
+      <div class="chat-topbar-actions">
+        <button class="chat-action-btn" onclick="clearChat()">🗑️ Clear</button>
+        <a href="properties.html" class="chat-action-btn">🏘️ Browse Listings</a>
+        <a href="dashboard.html" class="chat-action-btn">📊 Dashboard</a>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="chat-messages-wrap" id="messagesWrap">
+      <!-- Welcome screen (shown when no messages) -->
+      <div class="chat-welcome" id="welcomeScreen">
+        <div class="welcome-icon">🤖</div>
+        <div class="welcome-title">PropWise AI Assistant</div>
+        <p class="welcome-sub">I can help you find properties, compare prices, understand neighbourhoods, and answer all your real estate questions.</p>
+        <div class="welcome-chips">
+          <div class="welcome-chip" onclick="sendPrompt('Find 3BHK apartments in Bengaluru under ₹1.2 crore')">
+            <span class="wc-icon">🏠</span>
+            Find 3BHK in Bengaluru under ₹1.2 Cr
+          </div>
+          <div class="welcome-chip" onclick="sendPrompt('What are the best neighbourhoods to invest in Mumbai?')">
+            <span class="wc-icon">📈</span>
+            Best investment areas in Mumbai
+          </div>
+          <div class="welcome-chip" onclick="sendPrompt('Compare renting vs buying a property in Hyderabad')">
+            <span class="wc-icon">⚖️</span>
+            Rent vs Buy in Hyderabad
+          </div>
+          <div class="welcome-chip" onclick="sendPrompt('How much home loan can I get on a ₹1.2 lakh salary?')">
+            <span class="wc-icon">💰</span>
+            Home loan eligibility calculator
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <div class="suggested-prompts" id="suggestedPrompts">
+        <span class="prompt-chip" onclick="sendPrompt(this.textContent)">🏙️ Properties in Pune</span>
+        <span class="prompt-chip" onclick="sendPrompt(this.textContent)">💰 Under ₹50 Lakh</span>
+        <span class="prompt-chip" onclick="sendPrompt(this.textContent)">🏘️ Gated communities</span>
+        <span class="prompt-chip" onclick="sendPrompt(this.textContent)">📊 Market trends</span>
+        <span class="prompt-chip" onclick="sendPrompt(this.textContent)">🔑 Rental properties</span>
+      </div>
+      <div class="chat-input-row">
+        <textarea id="chatInput" placeholder="Ask me anything about properties, prices, or localities…" rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"
+          oninput="autoResize(this)"></textarea>
+        <button class="chat-send" onclick="sendMessage()" title="Send">➤</button>
+      </div>
+      <p class="chat-disclaimer">PropWise AI provides property information for guidance only. Always verify details with the agent before making financial decisions.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>
